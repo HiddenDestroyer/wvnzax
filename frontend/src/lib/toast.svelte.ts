@@ -1,0 +1,33 @@
+// 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+export interface ToastItem {
+  id: number;
+  kind: 'success' | 'error' | 'info';
+  message: string;
+}
+
+class ToastStore {
+  items = $state<ToastItem[]>([]);
+  private nextId = 1;
+
+  push(message: string, kind: ToastItem['kind'] = 'info', durationMs = 3500) {
+    const id = this.nextId++;
+    this.items = [...this.items, { id, kind, message }];
+    if (durationMs > 0) {
+      setTimeout(() => this.dismiss(id), durationMs);
+    }
+  }
+
+  success(message: string) {
+    this.push(message, 'success', 3000);
+  }
+
+  error(message: string) {
+    this.push(message, 'error', 5000);
+  }
+
+  dismiss(id: number) {
+    this.items = this.items.filter((t) => t.id !== id);
+  }
+}
+
+export const toast = new ToastStore();

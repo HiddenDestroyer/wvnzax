@@ -1,0 +1,35 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# Git & metadata
+.git
+.gitignore
+
+# Build artifacts & dependencies
+target
+backend/target
+frontend/node_modules
+frontend/dist
+frontend/.svelte-kit
+*.tsbuildinfo
+
+# Local runtime data & secrets
+data
+.env
+.env.*
+.master_key
+.cookie
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# Docs, scripts & editor files
+docs
+scripts
+README.md
+LICENSE
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+*.swp
+*.swo
